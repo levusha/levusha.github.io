@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://058488.github.io/levusha-site/sitemap.xml
