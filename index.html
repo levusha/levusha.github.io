@@ -431,6 +431,8 @@ footer{padding-bottom:84px!important}
 /* ===== /A11Y + LEGAL ===== */
 #repn a{display:block;width:fit-content;margin:14px auto 0;padding:10px 18px;border-radius:999px;background:var(--acc);color:var(--accInk);text-decoration:none;font-weight:600}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CXHBVBC39B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-CXHBVBC39B");</script>
 </head>
 <body>
 <a class="skip" href="#shop">דילוג לרשימת הפריטים</a>
@@ -831,5 +833,6 @@ document.querySelectorAll("dialog.lg").forEach(d=>{d.querySelector(".x").addEven
 const fromHash=()=>{const h=(location.hash||"").slice(1);if(["about","terms","privacy","access","contact"].includes(h))show(h)};fromHash();addEventListener("hashchange",fromHash);
 })();
 </script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.host===location.host||typeof gtag!=="function")return;var it=(typeof ITEMS!=="undefined")&&ITEMS.find(function(x){return x.url===a.getAttribute("href")||x.url===a.href});var st=it?((typeof SN!=="undefined"&&SN[it.s])||it.s):a.host;gtag("event","store_click",{store:st,item_name:it?it.n:"",price:it?it.p:0,link_url:a.href,transport_type:"beacon"})},true);</script>
 </body>
 </html>
