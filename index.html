@@ -833,6 +833,6 @@ document.querySelectorAll("dialog.lg").forEach(d=>{d.querySelector(".x").addEven
 const fromHash=()=>{const h=(location.hash||"").slice(1);if(["about","terms","privacy","access","contact"].includes(h))show(h)};fromHash();addEventListener("hashchange",fromHash);
 })();
 </script>
-<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.host===location.host||typeof gtag!=="function")return;var it=(typeof ITEMS!=="undefined")&&ITEMS.find(function(x){return x.url===a.getAttribute("href")||x.url===a.href});var st=it?((typeof SN!=="undefined"&&SN[it.s])||it.s):a.host;gtag("event","store_click",{store:st,item_name:it?it.n:"",price:it?it.p:0,link_url:a.href,transport_type:"beacon"})},true);</script>
+<script>(function(){var H={"alma-f.co.il":"עלמא","s.click.aliexpress.com":"עלי אקספרס","bitzniuteh.com":"בצניעותך","boimalca.co.il":"בואי מלכה","he.aliexpress.com":"עלי אקספרס","mlk.co.il":"MLK","lovehodula.co.il":"הודולה"};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.host===location.host||typeof gtag!=="function")return;var h=a.hostname.replace(/^www\./,""),c=a.closest(".it,.itl,.lvp"),b=c&&c.querySelector(".nm b,b");gtag("event","store_click",{store:H[h]||h,item_name:b?b.textContent.trim():"",link_url:a.href,transport_type:"beacon"})},true)})();</script>
 </body>
 </html>
