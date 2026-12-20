@@ -243,6 +243,7 @@ dialog#rep .x{margin-top:12px;background:none;border:0;cursor:pointer;font:inher
 .lvc h3{font-size:26px;margin-bottom:6px}
 .lvc ul{margin:0;padding-inline-start:18px;font-size:15px}
 .lvnote{max-width:72ch;color:var(--mut);margin:0 0 26px}
+.shq{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .st2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .st2>div{border:1px solid var(--line);padding:22px}
 .st2 h3{font-size:26px;margin-bottom:6px}
@@ -534,6 +535,12 @@ footer{padding-bottom:84px!important}
   </div>
 </section>
 
+<section class="sec in" id="shein">
+  <h2>חיפוש מהיר ב־SHEIN</h2>
+  <p>כפתורים שפותחים חיפוש מוכן באתר SHEIN. אלה תוצאות של חיפוש בשיין, הן לא נבדקו אצלנו, ויש ביניהן גם פריטים שלא עומדים בכללי הצניעות. כדאי לבדוק כל פריט לפני קנייה. לבושה אינה קשורה ל־SHEIN.</p>
+  <div class="shq"><a class="btn" href="https://il.shein.com/pdsearch/long%20sleeve%20maxi%20dress/" target="_blank" rel="noopener nofollow">שמלות מקסי עם שרוול ארוך ↗</a><a class="btn" href="https://il.shein.com/pdsearch/modest%20dress/" target="_blank" rel="noopener nofollow">שמלות צנועות ↗</a><a class="btn" href="https://il.shein.com/pdsearch/maxi%20skirt/" target="_blank" rel="noopener nofollow">חצאיות מקסי ↗</a><a class="btn" href="https://il.shein.com/pdsearch/pleated%20maxi%20skirt/" target="_blank" rel="noopener nofollow">חצאיות פליסה ארוכות ↗</a><a class="btn" href="https://il.shein.com/pdsearch/long%20denim%20skirt/" target="_blank" rel="noopener nofollow">חצאיות ג׳ינס ארוכות ↗</a><a class="btn" href="https://il.shein.com/pdsearch/long%20sleeve%20top/" target="_blank" rel="noopener nofollow">חולצות שרוול ארוך ↗</a><a class="btn" href="https://il.shein.com/pdsearch/turtleneck%20top/" target="_blank" rel="noopener nofollow">חולצות גולף ↗</a><a class="btn" href="https://il.shein.com/pdsearch/knit%20sweater/" target="_blank" rel="noopener nofollow">סריגים ↗</a><a class="btn" href="https://il.shein.com/pdsearch/long%20coat/" target="_blank" rel="noopener nofollow">מעילים ארוכים ↗</a><a class="btn" href="https://il.shein.com/pdsearch/modest%20evening%20dress%20long%20sleeve/" target="_blank" rel="noopener nofollow">שמלות ערב צנועות ↗</a></div>
+</section>
+
 <dialog id="rep" aria-labelledby="reph"><h3 id="reph">דיווח: לא עומד בכללי הצניעות</h3><p id="repn"></p><div class="rs" id="reps"></div><button class="x" id="repc">ביטול</button></dialog>
 <dialog class="lg" id="lg-about" aria-labelledby="lgt0"><h2 id="lgt0">מי אנחנו</h2>
 <p>לבושה נולדה מתוך חיפוש שהרבה בנות מכירות: למצוא בגד צנוע, יפה ובמחיר נוח, בלי לעבור על עשרות אתרים ובלי לבדוק כל פריט מחדש.</p>
@@ -736,11 +743,20 @@ function rateHtml(i){if(!RT.ed)return "";const u=uid(i),m=RT.mine[u],a=RT.own?(R
 function edSync(){const e=document.getElementById("edbar");if(!RT.ed){e.hidden=true;return}e.hidden=false;
   const n=ITEMS.filter(i=>RT.mine[uid(i)]).length;
   e.innerHTML=`<span>מצב עורכת · דירגת <b>${n.toLocaleString("he-IL")}</b> מתוך ${ITEMS.length.toLocaleString("he-IL")} פריטים</span><label><input type="checkbox" id="unr" ${RT.unr?"checked":""}> להציג רק פריטים שעוד לא דירגתי</label><span style="color:var(--mut);font-size:13px">בזמן הדירוג הסדר לא זז. הסדר החדש יופיע בכניסה הבאה.</span>`}
+function mix(A){/* ערבוב חנויות: חנויות גדולות לא משתלטות, ואין שני פריטים מאותה חנות בתוך 3 מקומות כשאפשר */
+  const g={};A.forEach(x=>(g[x.s]=g[x.s]||[]).push(x));
+  const S=Object.keys(g),w={},t={},c={};
+  S.forEach(s=>{w[s]=Math.pow(g[s].length,.75);c[s]=0;t[s]=[...s].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%997,7)/997/w[s]});
+  const R=[];
+  while(R.length<A.length){let b=null,b2=null;const l1=R.length&&R[R.length-1].s,l2=R.length>1&&R[R.length-2].s;
+    for(const s of S){if(c[s]>=g[s].length)continue;if(b2===null||t[s]<t[b2])b2=s;if(s!==l1&&s!==l2&&(b===null||t[s]<t[b]))b=s}
+    const s=b??b2;R.push(g[s][c[s]++]);t[s]+=1/w[s]}
+  return R}
 function list(){
   let L=ITEMS.filter(i=>i.lv>=S.lv&&(!S.stores.size||S.stores.has(i.s))&&VIEWS[S.view].f(i)&&i.p<=S.max&&(!S.favOnly||S.favs.includes(uid(i))));
   if(S.q){const q=S.q.toLowerCase();L=L.filter(i=>(i.n+" "+i.cn+" "+i.d).toLowerCase().includes(q))}
   if(RT.ed&&RT.unr)L=L.filter(i=>!RT.mine[uid(i)]);
-  if(S.sort==="new")return L.map((x,k)=>[x,k,tier(x)]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(z=>z[0]);
+  if(S.sort==="new"){const B={};L.forEach((x,k)=>{const b=tier(x)<1.5?0:1;(B[b]=B[b]||[]).push([tier(x),k,x])});return Object.keys(B).map(Number).sort((a,b)=>a-b).flatMap(b=>mix(B[b].sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(z=>z[2])))}
   return L.sort(S.sort==="lo"?(a,b)=>a.p-b.p:(a,b)=>b.p-a.p);
 }
 function render(){
