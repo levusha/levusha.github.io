@@ -731,8 +731,8 @@ document.getElementById("more").addEventListener("click",()=>{S.shown+=24;render
 const grid=document.getElementById("grid");
 const RT={mine:{},all:{},ed:false,db:null,uid:null,unr:false,busy:false};
 const RV={1:"יפה",2:"סבבה",3:"פחות"};
-const CLICK_API="",CLICK_MIN=3;let CL={};
-if(CLICK_API){fetch(CLICK_API).then(r=>r.json()).then(d=>{CL=d||{};render()}).catch(()=>{})}
+const CLICK_API="https://script.google.com/macros/s/AKfycbxD6RzNZrv_wZjVZWhiqq9SRdPn47Gx3vopLZOV-iBkcvTgq3n-R1_Ome7SFojEij28/exec",CLICK_MIN=3;let CL={};
+if(CLICK_API){try{const dd=new Date().toISOString().slice(0,10);if(localStorage.getItem("lv_vd")!==dd){localStorage.setItem("lv_vd",dd);navigator.sendBeacon(CLICK_API,"visit")}}catch(_){}fetch(CLICK_API).then(r=>r.json()).then(d=>{CL=d||{};render()}).catch(()=>{})}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.itl,a.lvp");if(!a||!CLICK_API)return;const it=ITEMS.find(x=>x.url===a.getAttribute("href"));if(!it)return;
   const k="lbc_"+uid(it)+"_"+new Date().toISOString().slice(0,10);try{if(localStorage.getItem(k))return;localStorage.setItem(k,1)}catch(_){}
   try{navigator.sendBeacon(CLICK_API,uid(it))}catch(_){}},true);
